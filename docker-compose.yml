@@ -1,0 +1,27 @@
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: debts-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: debts_db
+      POSTGRES_USER: debts_user
+      POSTGRES_PASSWORD: debts_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  dynamodb:
+    image: amazon/dynamodb-local
+    container_name: dynamodb-local
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /tmp"
+    ports:
+      - "8000:8000"
+    volumes:
+      - dynamodb_data:/home/dynamodblocal/data
+
+volumes:
+  postgres_data:
+  dynamodb_data:
